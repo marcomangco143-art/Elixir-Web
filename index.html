@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#ffffff">
+<title>Elixir AI</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzODQgMzg0Ij4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwLjM1IiB4Mj0iMSIgeTI9IjAuNTUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmYjNlMiIvPjxzdG9wIG9mZnNldD0iLjI4IiBzdG9wLWNvbG9yPSIjZmY0ZmQwIi8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiNhNjVjZjIiLz48c3RvcCBvZmZzZXQ9Ii44IiBzdG9wLWNvbG9yPSIjM2RiOGZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMmZlM2ZmIi8+PC9saW5lYXJHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJoIiBjeD0iLjI4IiBjeT0iLjE4IiByPSIuNiI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9Ii44NSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJrIiBjeD0iLjciIGN5PSIuOTUiIHI9Ii42Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM4YTVjZmYiIHN0b3Atb3BhY2l0eT0iLjU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOGE1Y2ZmIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InMiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjdhZDYiLz48c3RvcCBvZmZzZXQ9Ii41IiBzdG9wLWNvbG9yPSIjYjU4YmZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzdkM2ZmIi8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJwIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9Ii44NSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIuNDUiLz48L2xpbmVhckdyYWRpZW50Pgo8c3R5bGU+PC9zdHlsZT4KPC9kZWZzPgo8cGF0aCBkPSJNMTUyLjksNTcuMSBRMTg4LjAsMzguMCAyMjMuMSw1Ny4xIEwyOTYuMSw5Ni45IFEzMzEuMiwxMTYuMCAzMzEuMiwxNTYuMCBMMzMxLjIsMjMyLjAgUTMzMS4yLDI3Mi4wIDI5Ni4xLDI5MS4xIEwyMjMuMSwzMzAuOSBRMTg4LjAsMzUwLjAgMTUyLjksMzMwLjkgTDc5LjksMjkxLjEgUTQ0LjgsMjcyLjAgNDQuOCwyMzIuMCBMNDQuOCwxNTYuMCBRNDQuOCwxMTYuMCA3OS45LDk2LjkgWiIgZmlsbD0idXJsKCNnKSIvPgo8cGF0aCBkPSJNMTUyLjksNTcuMSBRMTg4LjAsMzguMCAyMjMuMSw1Ny4xIEwyOTYuMSw5Ni45IFEzMzEuMiwxMTYuMCAzMzEuMiwxNTYuMCBMMzMxLjIsMjMyLjAgUTMzMS4yLDI3Mi4wIDI5Ni4xLDI5MS4xIEwyMjMuMSwzMzAuOSBRMTg4LjAsMzUwLjAgMTUyLjksMzMwLjkgTDc5LjksMjkxLjEgUTQ0LjgsMjcyLjAgNDQuOCwyMzIuMCBMNDQuOCwxNTYuMCBRNDQuOCwxMTYuMCA3OS45LDk2LjkgWiIgZmlsbD0idXJsKCNoKSIvPgo8cGF0aCBkPSJNMTUyLjksNTcuMSBRMTg4LjAsMzguMCAyMjMuMSw1Ny4xIEwyOTYuMSw5Ni45IFEzMzEuMiwxMTYuMCAzMzEuMiwxNTYuMCBMMzMxLjIsMjMyLjAgUTMzMS4yLDI3Mi4wIDI5Ni4xLDI5MS4xIEwyMjMuMSwzMzAuOSBRMTg4LjAsMzUwLjAgMTUyLjksMzMwLjkgTDc5LjksMjkxLjEgUTQ0LjgsMjcyLjAgNDQuOCwyMzIuMCBMNDQuOCwxNTYuMCBRNDQuOCwxMTYuMCA3OS45LDk2LjkgWiIgZmlsbD0idXJsKCNrKSIvPgo8cGF0aCBkPSJNMTU2LjQsNjYuMSBRMTg4LjAsNDguOSAyMTkuNiw2Ni4xIEwyODkuNiwxMDQuMiBRMzIxLjIsMTIxLjUgMzIxLjIsMTU3LjUgTDMyMS4yLDIzMC41IFEzMjEuMiwyNjYuNSAyODkuNiwyODMuOCBMMjE5LjYsMzIxLjkgUTE4OC4wLDMzOS4xIDE1Ni40LDMyMS45IEw4Ni40LDI4My44IFE1NC44LDI2Ni41IDU0LjgsMjMwLjUgTDU0LjgsMTU3LjUgUTU0LjgsMTIxLjUgODYuNCwxMDQuMiBaIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMzgiIHN0cm9rZS13aWR0aD0iMyIvPgo8cGF0aCBkPSJNMTUyLjksNTcuMSBRMTg4LjAsMzguMCAyMjMuMSw1Ny4xIEwyOTYuMSw5Ni45IFEzMzEuMiwxMTYuMCAzMzEuMiwxNTYuMCBMMzMxLjIsMjMyLjAgUTMzMS4yLDI3Mi4wIDI5Ni4xLDI5MS4xIEwyMjMuMSwzMzAuOSBRMTg4LjAsMzUwLjAgMTUyLjksMzMwLjkgTDc5LjksMjkxLjEgUTQ0LjgsMjcyLjAgNDQuOCwyMzIuMCBMNDQuOCwxNTYuMCBRNDQuOCwxMTYuMCA3OS45LDk2LjkgWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI3MpIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHJlY3QgY2xhc3M9ImUiIHg9IjIwNiIgeT0iMTcwIiB3aWR0aD0iMzIiIGhlaWdodD0iOTYiIHJ4PSIxNiIgZmlsbD0idXJsKCNwKSIvPgo8cmVjdCBjbGFzcz0iZSIgeD0iMjU0IiB5PSIxNTYiIHdpZHRoPSIzMiIgaGVpZ2h0PSI4NCIgcng9IjE2IiBmaWxsPSJ1cmwoI3ApIi8+Cjwvc3ZnPg==">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#1b1630;--mute:#7a7491;--line:#e8e2f5;--violet:#8b6cff;--grad:linear-gradient(135deg,#ff4fd8,#8b6cff 50%,#2fb4ff)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+html,body{position:fixed;inset:0;width:100%;overflow:hidden}
+body{font-family:Sora,system-ui,sans-serif;color:var(--ink);overflow:hidden;overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%;
+ background:radial-gradient(60% 35% at 10% 100%,rgba(255,79,216,.12),transparent),radial-gradient(60% 35% at 100% 95%,rgba(47,180,255,.12),transparent),var(--bg)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+[hidden]{display:none!important}
+img{display:block}
+
+#splash{position:fixed;inset:0;z-index:50;background:#fff;display:flex;justify-content:center;padding-top:calc(14vh + env(safe-area-inset-top));transition:opacity .45s}
+#splash.out{opacity:0;pointer-events:none}
+#splash img{width:min(52vw,240px);height:min(52vw,240px);object-fit:contain;filter:drop-shadow(0 18px 32px rgba(150,90,255,.30));animation:rise 2.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{0%{opacity:0;transform:translateY(22px) scale(.92)}35%{opacity:1}100%{opacity:1;transform:none}}
+
+#auth{position:fixed;inset:0;overflow:auto;display:grid;place-items:center;padding:24px}
+.card{width:min(420px,100%);background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:28px;padding:24px 16px;box-shadow:0 24px 60px -34px rgba(139,108,255,.55)}
+.brand{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:18px}
+.brand img{width:128px;height:128px;object-fit:contain;filter:drop-shadow(0 12px 22px rgba(150,90,255,.28));animation:floaty 5s ease-in-out infinite}
+.brand h1{font-size:1.55rem;letter-spacing:-.02em}
+.sub{color:var(--mute);font-size:.86rem}
+label{display:block;font-size:.78rem;color:var(--mute);margin:12px 0 5px}
+input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:16px}
+input:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 4px rgba(139,108,255,.15)}
+.primary{width:100%;margin-top:18px;padding:14px;border-radius:14px;background:var(--grad);color:#fff;font-weight:600}
+.primary:disabled{opacity:.6}
+.google{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:13px;border:1px solid var(--line);border-radius:14px;background:#fff;font-weight:500;font-size:.92rem}
+.or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:.78rem;margin:16px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.msg{margin:0 0 14px;font-size:.84rem;border-radius:12px;padding:10px 12px;line-height:1.45}
+.msg.err{background:#fff0f3;color:#c0254a}.msg.ok{background:#eefaf3;color:#1b7a46}
+.bub .msg{margin:10px 0 0}.bub .msg:first-child{margin-top:0}#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1b1630;color:#fff;padding:11px 16px;border-radius:14px;font-size:.84rem;z-index:60;max-width:88vw;text-align:center}
+
+#app{position:fixed;top:0;left:0;right:0;height:100dvh;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+header{display:flex;align-items:center;gap:10px;padding:26px 14px 10px;background:#fff;border-bottom:1px solid var(--line);z-index:5}
+.icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:1.3rem;border:1px solid var(--line);background:#fff}
+.ttl{font-weight:700;letter-spacing:-.02em;flex:1}
+.mwrap{position:relative}
+#modelBtn{display:flex;align-items:center;gap:5px;padding:7px 10px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:.8rem;font-weight:600;max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pop{position:absolute;right:0;top:calc(100% + 6px);width:min(260px,80vw);max-height:min(52dvh,320px);overflow-y:auto;overscroll-behavior:contain;background:#fff;border:1px solid var(--line);border-radius:18px;padding:6px;box-shadow:0 18px 40px -18px rgba(60,30,140,.45);z-index:20}
+.pop button{display:block;width:100%;text-align:left;padding:8px 10px;border-radius:10px}
+.pop button:hover,.pop button.on{background:#f4efff}
+.pop b{display:block;font-size:.86rem}.pop span{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:.72rem;color:var(--mute)}
+#msgs{flex:1;overflow-y:auto;overflow-anchor:none;overscroll-behavior:contain;padding:18px 14px 8px}
+.col{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.row{display:flex;gap:10px;align-items:flex-start;min-width:0}
+.row.user{justify-content:flex-end}
+.av{width:42px;height:42px;object-fit:contain;flex:none;margin-top:-2px}
+.bub{min-width:0;max-width:min(86%,640px);padding:11px 14px;border-radius:18px;line-height:1.55;font-size:.94rem;overflow-wrap:anywhere}
+.user .bub{background:var(--grad);color:#fff;border-bottom-right-radius:6px;white-space:pre-wrap}
+.bot .bub{background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px}
+.bub ul,.bub ol{padding-left:1.3em;margin:6px 0}.bub li{margin:2px 0}.bub h3{font-size:1rem;margin:10px 0 4px}.bub a{color:var(--violet);text-decoration:underline}
+.bub code{background:#f3eefc;border-radius:6px;padding:1px 5px;font-size:.86em}
+.bub pre{background:#171326;color:#efeaff;border-radius:14px;padding:12px 14px;margin:8px 0;overflow-x:auto;position:relative;font-size:.82rem;line-height:1.5;max-width:100%}
+.bub pre code{background:none;padding:0;color:inherit;overflow-wrap:normal;white-space:pre}
+.copy{position:sticky;float:right;top:0;margin:-4px -6px 0 8px;font-size:.7rem;padding:3px 8px;border-radius:8px;background:rgba(255,255,255,.16);color:#fff}
+.dots::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--violet);animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.5);opacity:.4}}
+.empty{text-align:center;margin-top:11vh;color:var(--mute)}
+.empty img{width:176px;height:176px;object-fit:contain;margin:0 auto;filter:drop-shadow(0 14px 26px rgba(150,90,255,.28));animation:floaty 5s ease-in-out infinite}
+.empty h2{color:var(--ink);font-size:1.4rem;margin:10px 0 4px;letter-spacing:-.02em}
+#composer{padding:8px 14px calc(12px + env(safe-area-inset-bottom));touch-action:none;overscroll-behavior:none;flex:none}
+#composer textarea{touch-action:pan-y}
+.box{max-width:760px;margin:0 auto;display:flex;align-items:flex-end;gap:8px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:8px}
+textarea:focus,textarea:focus-visible{outline:none;box-shadow:none}
+textarea{flex:1;border:0;resize:none;outline:none;padding:9px 8px;max-height:160px;font-size:16px;line-height:1.4;background:none}
+#send{width:42px;height:42px;border-radius:15px;background:var(--grad);color:#fff;font-size:1.05rem;flex:none}
+
+#scrim{position:fixed;inset:0;background:rgba(27,22,48,.35);z-index:30;opacity:0;pointer-events:none;transition:opacity .22s}
+#scrim.on{opacity:1;pointer-events:auto}
+#drawer{position:fixed;top:0;bottom:0;left:0;width:min(330px,86vw);background:#fff;z-index:31;display:flex;flex-direction:column;transform:translate3d(-102%,0,0);visibility:hidden;transition:transform .26s cubic-bezier(.2,.8,.2,1),visibility 0s .26s;will-change:transform;padding-top:env(safe-area-inset-top);border-right:1px solid var(--line)}
+#drawer.on{transform:none;visibility:visible;transition-delay:0s}
+.dh{display:flex;align-items:center;gap:10px;padding:18px 16px 12px;font-weight:700;font-size:1.05rem}
+.dh img{width:48px;height:48px;object-fit:contain}
+#list{flex:1;overflow:auto;padding:4px 10px;list-style:none}
+#list li{display:flex;align-items:center;border-radius:14px}
+#list li.on{background:#f4efff}
+#list .t{flex:1;min-width:0;text-align:left;padding:12px;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#list .x{padding:8px 12px;color:var(--mute)}
+.none{color:var(--mute);font-size:.84rem;padding:14px}
+.df{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 12px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);position:relative}
+#profile{display:flex;align-items:center;gap:10px;min-width:0;padding:6px;border-radius:14px;text-align:left}
+.pf{width:38px;height:38px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:700;flex:none;overflow:hidden}
+.pf img{width:100%;height:100%;object-fit:cover}
+#profile div{min-width:0}
+#profile b{display:block;font-size:.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
+#profile span{font-size:.7rem;color:var(--mute)}
+#newchat{padding:11px 14px;border-radius:14px;background:var(--grad);color:#fff;font-weight:600;font-size:.86rem;white-space:nowrap}
+#pmenu{position:absolute;left:12px;bottom:calc(100% + 6px);width:230px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 16px 36px -16px rgba(60,30,140,.45)}
+#pmenu p{font-size:.78rem;color:var(--mute);padding:4px 6px 8px;overflow-wrap:anywhere}
+#pmenu #manage{background:#f4efff;color:var(--ink);margin-bottom:6px}
+#pmenu button{width:100%;padding:10px;border-radius:12px;background:#fff0f3;color:#c0254a;font-weight:600;font-size:.86rem}
+
+#profile span.pf{font-size:1rem;color:#fff}
+.pop button{display:flex;align-items:center;justify-content:space-between;gap:10px}.pop button.lk{opacity:.72}
+.lock{font-style:normal;font-size:.7rem;font-weight:600;padding:3px 9px;border-radius:999px;background:#f1ecfb;color:var(--violet);flex:none}
+.retry{display:block;margin-top:8px;font-weight:600;color:#c0254a;text-decoration:underline}
+#pmenu #manage,#pmenu #plansBtn{background:#f4efff;color:var(--ink);margin-bottom:6px}
+.bbot{display:flex;align-items:center;margin:0 10px 6px;border-radius:14px}.bbot.on{background:#f4efff}
+#botBtn{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:8px;text-align:left}
+.bi{width:38px;height:38px;display:grid;place-items:center;flex:none}.bi img{width:100%;height:100%;object-fit:contain}
+#botBtn b{display:block;font-size:.9rem}#botBtn small{font-size:.74rem;color:var(--mute)}
+.bbot .x{padding:8px 12px;color:var(--mute)}
+.sheet{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);background:radial-gradient(60% 35% at 10% 100%,rgba(255,79,216,.12),transparent),radial-gradient(60% 35% at 100% 95%,rgba(47,180,255,.12),transparent),#fff}
+#acct{z-index:41}#keyScr{z-index:42}#plans{z-index:45}
+.keybox label{display:block;font-weight:600;font-size:.9rem;margin-bottom:8px}.keybox input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:14px;font:inherit;font-size:16px;color:var(--ink);background:#fff}
+.keybox #keyShow{display:block;margin:10px 0 12px;font-size:.84rem}.keybox .k2{margin-top:14px}.keybox .primary{width:100%;margin-top:12px}.keybox .ghost{margin-top:8px}.keybox .ghost.del{color:#c0254a}
+.sh{padding:18px 20px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}.sh img{width:92px;height:92px;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(150,90,255,.25))}.sh h2{font-size:1.25rem;letter-spacing:-.02em}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#f1ecfb;border-radius:14px;padding:4px;width:100%;max-width:420px;margin-top:10px}
+.seg button{padding:9px;border-radius:11px;font-size:.86rem;font-weight:500;color:var(--mute)}.seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(80,50,160,.12)}
+.doc{flex:1;min-height:0;overflow:auto;width:calc(100% - 32px);max-width:640px;align-self:center;margin:8px 0;padding:16px 18px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.92)}
+.doc h3{font-size:.95rem;margin:16px 0 4px}.doc h3:first-child{margin-top:0}.doc p,.doc li{font-size:.86rem;line-height:1.6;color:#3b3552}.doc ul{padding-left:1.2em}
+.sf{width:100%;max-width:480px;align-self:center;padding:8px 20px calc(16px + env(safe-area-inset-bottom));text-align:center}.sf .primary{margin-top:6px}
+.fine{font-size:.76rem;color:var(--mute);margin-top:10px}.lnk{color:var(--violet);text-decoration:underline;font-size:inherit}
+.ph{display:flex;align-items:center;gap:12px;padding:14px 16px 6px}.ph h2{font-size:1.25rem;letter-spacing:-.02em}
+.pl{flex:1;overflow:auto;padding:8px 16px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;width:100%;max-width:520px;margin:0 auto}
+.plan{border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.94);padding:18px}.plan.cur{border:2px solid var(--violet);padding:17px}
+.pt{display:flex;align-items:baseline;justify-content:space-between}.pt b{font-size:1.05rem}
+.pp{font-size:1.6rem;font-weight:700;letter-spacing:-.03em}.pp small{font-size:.78rem;font-weight:500;color:var(--mute);letter-spacing:0;margin-left:4px}
+.plan ul{list-style:none;margin:12px 0 16px;display:grid;gap:8px}.plan li{font-size:.88rem;display:flex;gap:9px}.plan li::before{content:"\2713";color:var(--violet);font-weight:700}
+.plan .primary{margin-top:0}.ghost{width:100%;padding:14px;border-radius:14px;border:1px solid var(--line);background:#fff;font-weight:600}.plan button:disabled{opacity:.55}
+.plancard{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:18px;background:#fff;padding:14px 16px}
+.plancard b{display:block}.plancard span{font-size:.8rem;color:var(--mute)}.plancard button{padding:10px 14px;border-radius:12px;background:#f4efff;font-weight:600;font-size:.84rem;white-space:nowrap}
+#acctBox{width:100%}#acctBox .cl-rootBox,#acctBox .cl-cardBox{width:100%;max-width:100%}#acctBox .cl-cardBox{height:auto;border:1px solid var(--line);border-radius:22px;box-shadow:none}
+.cl-footer{display:none!important}
+#dlg{position:fixed;inset:0;z-index:70;background:rgba(27,22,48,.4);display:grid;place-items:center;padding:24px;animation:fade .18s}
+.dbox{width:min(340px,100%);background:#fff;border-radius:24px;padding:22px 20px 16px;box-shadow:0 28px 60px -24px rgba(60,30,140,.55)}
+.dbox h3{font-size:1.05rem;letter-spacing:-.01em}.dbox p{color:var(--mute);font-size:.88rem;line-height:1.5;margin:6px 0 18px}
+.dbtn{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dbtn button{padding:12px;border-radius:14px;font-weight:600;font-size:.9rem;background:#f4efff}
+#dYes{background:var(--grad);color:#fff}#dYes.danger{background:#e5365f}@keyframes fade{from{opacity:0}}
+.think{margin:0 0 10px;border:1px solid var(--line);border-radius:14px;background:#faf8ff;overflow:hidden}
+.think summary{pointer-events:none;display:flex;align-items:center;gap:8px;padding:8px 12px;font-size:.8rem;font-weight:600;color:var(--mute);cursor:pointer;list-style:none;user-select:none}
+.think summary::-webkit-details-marker{display:none}
+.think summary::after{content:none}
+
+.think .orb{width:8px;height:8px;border-radius:50%;background:var(--grad);flex:none}
+.think.live .orb{animation:pulse 1s infinite}
+.think.live .tl::after{content:"";animation:ell 1.2s steps(1) infinite}
+@keyframes ell{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.think .tb{display:none!important;max-height:220px;overflow:auto;padding:8px 14px 12px;font-size:.84rem;line-height:1.55;color:#5b5573;border-top:1px solid var(--line)}
+.think .tb h3{font-size:.86rem}
+.ans:empty{display:none}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.pbt{display:flex;flex-direction:column;gap:6px}
+.typing{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 2px}
+.typing i{width:8px;height:8px;border-radius:50%;background:var(--violet);opacity:.5;animation:bob 1.1s ease-in-out infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bob{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-7px);opacity:1}}
+#limit{max-width:760px;margin:0 auto 8px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,rgba(255,79,216,.08),rgba(47,180,255,.08)),#fff}
+#limit b{display:block;font-size:.88rem}#limit span{font-size:.78rem;color:var(--mute);line-height:1.4}
+#limit button{padding:10px 14px;border-radius:12px;background:var(--grad);color:#fff;font-weight:600;font-size:.84rem;white-space:nowrap;flex:none}
+.box.off{opacity:.55}
+.ptabs{position:relative;display:grid;grid-template-columns:repeat(var(--n,4),1fr);background:#f1ecfb;border-radius:14px;padding:4px;margin:10px 16px 0;width:calc(100% - 32px);max-width:488px;align-self:center}
+.ptabs button{position:relative;z-index:1;padding:9px 2px;border-radius:11px;font-size:.8rem;font-weight:600;color:var(--mute);transition:color .3s}
+.ptabs button.on{color:var(--ink)}
+.ptabs i{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px) / var(--n,4));border-radius:11px;background:#fff;box-shadow:0 2px 8px rgba(80,50,160,.12);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.pslide{flex:1;min-height:0;overflow:hidden;width:100%;max-width:520px;margin:0 auto;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.ptrack{display:flex;height:100%;transition:transform .5s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.ptrack.drag{transition:none}
+.slide{flex:0 0 100%;min-width:0;height:100%;overflow-y:auto;padding:16px 16px calc(24px + env(safe-area-inset-bottom));transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.slide[inert]{opacity:.45;transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<div id="splash"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzODQgMzg0Ij4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwLjM1IiB4Mj0iMSIgeTI9IjAuNTUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmYjNlMiIvPjxzdG9wIG9mZnNldD0iLjI4IiBzdG9wLWNvbG9yPSIjZmY0ZmQwIi8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiNhNjVjZjIiLz48c3RvcCBvZmZzZXQ9Ii44IiBzdG9wLWNvbG9yPSIjM2RiOGZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMmZlM2ZmIi8+PC9saW5lYXJHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJoIiBjeD0iLjI4IiBjeT0iLjE4IiByPSIuNiI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9Ii44NSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJrIiBjeD0iLjciIGN5PSIuOTUiIHI9Ii42Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM4YTVjZmYiIHN0b3Atb3BhY2l0eT0iLjU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOGE1Y2ZmIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InMiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjdhZDYiLz48c3RvcCBvZmZzZXQ9Ii41IiBzdG9wLWNvbG9yPSIjYjU4YmZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzdkM2ZmIi8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJwIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9Ii44NSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIuNDUiLz48L2xpbmVhckdyYWRpZW50Pgo8c3R5bGU+QGtleWZyYW1lcyBiezAlLDM2JSw0NCUsMTAwJXt0cmFuc2Zvcm06c2NhbGVZKDEpfTQwJXt0cmFuc2Zvcm06c2NhbGVZKC4wNyl9fS5le3RyYW5zZm9ybS1ib3g6ZmlsbC1ib3g7dHJhbnNmb3JtLW9yaWdpbjpjZW50ZXI7YW5pbWF0aW9uOmIgMy40cyBlYXNlLWluLW91dCBpbmZpbml0ZX08L3N0eWxlPgo8L2RlZnM+CjxwYXRoIGQ9Ik0xNTIuOSw1Ny4xIFExODguMCwzOC4wIDIyMy4xLDU3LjEgTDI5Ni4xLDk2LjkgUTMzMS4yLDExNi4wIDMzMS4yLDE1Ni4wIEwzMzEuMiwyMzIuMCBRMzMxLjIsMjcyLjAgMjk2LjEsMjkxLjEgTDIyMy4xLDMzMC45IFExODguMCwzNTAuMCAxNTIuOSwzMzAuOSBMNzkuOSwyOTEuMSBRNDQuOCwyNzIuMCA0NC44LDIzMi4wIEw0NC44LDE1Ni4wIFE0NC44LDExNi4wIDc5LjksOTYuOSBaIiBmaWxsPSJ1cmwoI2cpIi8+CjxwYXRoIGQ9Ik0xNTIuOSw1Ny4xIFExODguMCwzOC4wIDIyMy4xLDU3LjEgTDI5Ni4xLDk2LjkgUTMzMS4yLDExNi4wIDMzMS4yLDE1Ni4wIEwzMzEuMiwyMzIuMCBRMzMxLjIsMjcyLjAgMjk2LjEsMjkxLjEgTDIyMy4xLDMzMC45IFExODguMCwzNTAuMCAxNTIuOSwzMzAuOSBMNzkuOSwyOTEuMSBRNDQuOCwyNzIuMCA0NC44LDIzMi4wIEw0NC44LDE1Ni4wIFE0NC44LDExNi4wIDc5LjksOTYuOSBaIiBmaWxsPSJ1cmwoI2gpIi8+CjxwYXRoIGQ9Ik0xNTIuOSw1Ny4xIFExODguMCwzOC4wIDIyMy4xLDU3LjEgTDI5Ni4xLDk2LjkgUTMzMS4yLDExNi4wIDMzMS4yLDE1Ni4wIEwzMzEuMiwyMzIuMCBRMzMxLjIsMjcyLjAgMjk2LjEsMjkxLjEgTDIyMy4xLDMzMC45IFExODguMCwzNTAuMCAxNTIuOSwzMzAuOSBMNzkuOSwyOTEuMSBRNDQuOCwyNzIuMCA0NC44LDIzMi4wIEw0NC44LDE1Ni4wIFE0NC44LDExNi4wIDc5LjksOTYuOSBaIiBmaWxsPSJ1cmwoI2spIi8+CjxwYXRoIGQ9Ik0xNTYuNCw2Ni4xIFExODguMCw0OC45IDIxOS42LDY2LjEgTDI4OS42LDEwNC4yIFEzMjEuMiwxMjEuNSAzMjEuMiwxNTcuNSBMMzIxLjIsMjMwLjUgUTMyMS4yLDI2Ni41IDI4OS42LDI4My44IEwyMTkuNiwzMjEuOSBRMTg4LjAsMzM5LjEgMTU2LjQsMzIxLjkgTDg2LjQsMjgzLjggUTU0LjgsMjY2LjUgNTQuOCwyMzAuNSBMNTQuOCwxNTcuNSBRNTQuOCwxMjEuNSA4Ni40LDEwNC4yIFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii4zOCIgc3Ryb2tlLXdpZHRoPSIzIi8+CjxwYXRoIGQ9Ik0xNTIuOSw1Ny4xIFExODguMCwzOC4wIDIyMy4xLDU3LjEgTDI5Ni4xLDk2LjkgUTMzMS4yLDExNi4wIDMzMS4yLDE1Ni4wIEwzMzEuMiwyMzIuMCBRMzMxLjIsMjcyLjAgMjk2LjEsMjkxLjEgTDIyMy4xLDMzMC45IFExODguMCwzNTAuMCAxNTIuOSwzMzAuOSBMNzkuOSwyOTEuMSBRNDQuOCwyNzIuMCA0NC44LDIzMi4wIEw0NC44LDE1Ni4wIFE0NC44LDExNi4wIDc5LjksOTYuOSBaIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcykiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cmVjdCBjbGFzcz0iZSIgeD0iMjA2IiB5PSIxNzAiIHdpZHRoPSIzMiIgaGVpZ2h0PSI5NiIgcng9IjE2IiBmaWxsPSJ1cmwoI3ApIi8+CjxyZWN0IGNsYXNzPSJlIiB4PSIyNTQiIHk9IjE1NiIgd2lkdGg9IjMyIiBoZWlnaHQ9Ijg0IiByeD0iMTYiIGZpbGw9InVybCgjcCkiLz4KPC9zdmc+" alt="Elixir AI" decoding="async"></div>
+
+<main id="auth" hidden>
+  <div class="card">
+    <div class="brand"><img data-logo alt=""><h1>Elixir AI</h1><p class="sub" id="authSub">Continue with Google or email</p></div>
+    <div id="authMsg" class="msg" role="alert" hidden></div>
+    <div id="clerkBox"></div>
+  </div>
+</main>
+
+<div id="app" hidden>
+  <header>
+    <button class="icon" id="menu" aria-label="Open chats">&#9776;</button>
+    <div class="ttl" id="ttl">Elixir AI</div>
+    <div class="mwrap"><button id="modelBtn"></button><div class="pop" id="modelPop" hidden></div></div>
+  </header>
+  <div id="msgs"><div class="col" id="col"></div></div>
+  <form id="composer"><div id="limit" hidden><div><b>All tokens used</b><span id="limitSub"></span></div><button type="button" id="limitUp">Upgrade</button></div><div class="box">
+    <textarea id="input" rows="1" placeholder="Message Elixir AI" enterkeyhint="send"></textarea>
+    <button id="send" aria-label="Send">&#10148;</button>
+  </div></form>
+</div>
+
+<div id="toast" hidden></div>
+<div id="scrim"></div>
+<aside id="drawer" aria-label="Chats">
+  <div class="dh"><img data-logo alt="">Elixir AI</div>
+  <div class="bbot" id="botRow"><button id="botBtn"><span class="bi"><img data-botlogo alt=""></span><span><b>Elixir Bot</b><small id="botSub"></small></span></button><button class="x" id="botClr" aria-label="Clear Elixir Bot chat" hidden>&#10005;</button></div>
+  <ul id="list"></ul>
+  <div class="df">
+    <div id="pmenu" hidden><p id="pmail"></p><button id="plansBtn"></button><button id="manage">Manage account</button><button id="signout">Sign out</button></div>
+    <button id="profile"><span class="pf" id="pav"></span><div><b id="pname"></b><span id="psub">Profile</span></div></button>
+    <button id="newchat">+ New chat</button>
+  </div>
+</aside>
+
+<section id="terms" class="sheet" hidden>
+  <div class="sh"><img data-logo alt=""><h2>Terms and privacy</h2><p class="sub">Please review both before you start.</p>
+    <div class="seg"><button class="on" data-d="tos" type="button">Terms of Service</button><button data-d="pp" type="button">Privacy Policy</button></div></div>
+  <div class="doc" id="doc" tabindex="0">
+    <div id="tos">
+      <h3>1. Using Elixir AI</h3><p>Elixir AI is an AI chat app. You need an account to use it. Keep your sign-in details private and tell us if you think someone else has used your account. You must be at least 13 years old.</p>
+      <h3>2. AI replies can be wrong</h3><p>Replies are written by AI models. They can be inaccurate, incomplete or out of date. Check anything important before you rely on it, and do not use Elixir AI as your only source for medical, legal or financial decisions.</p>
+      <h3>3. What you can't do</h3><ul><li>Use Elixir AI for anything illegal, harmful or abusive.</li><li>Try to break, overload or reverse engineer the service.</li><li>Get around plan limits or share your account.</li></ul>
+      <h3>4. Plans and billing</h3><p>Free includes Flex IFlash and Flex 3R with 5K tokens. Pro is $20 per month, Advanced is $100 per month and Max is $200 per month, with more tokens, more models and Elixir Bot. Every response uses tokens, and when all tokens are used they restart 5 hours later. Paid plans renew each month until you cancel, and you can manage or cancel them in billing. Limits and features differ by plan and may change. We will show changes in the app.</p>
+      <h3>5. Your content</h3><p>You own what you write. You let us process it only to produce replies and run the service. You are responsible for what you send.</p>
+      <h3>6. Availability</h3><p>Elixir AI is provided as is. Models, features and limits can change, and the service can be unavailable at times.</p>
+      <h3>7. Ending your account</h3><p>You can stop using Elixir AI at any time. We can suspend accounts that break these terms.</p>
+      <h3>8. Changes</h3><p>We may update these terms. If we make a significant change, we will ask you to accept it again.</p>
+    </div>
+    <div id="pp" hidden>
+      <h3>What we collect</h3><ul><li>Account details from sign-in: your name, email address, profile photo and sign-in method, either email or Google.</li><li>Your chats, your plan and how many messages you have sent today.</li></ul>
+      <h3>Where your chats are stored</h3><p>Chats are stored in your browser on this device. Deleting a chat, or clearing your browser data, removes them.</p>
+      <h3>What is sent to AI providers</h3><p>When you send a message, it and the recent messages from that chat are sent to OpenRouter and the model provider it routes to for the model you picked, whether that is a Flex model or a Helo model in Elixir Bot. Do not send anything you would not want those providers to process. If you save your own OpenRouter API keys, a main key and an optional backup, each is stored in your browser on this device and sent to OpenRouter when used for your messages.</p>
+      <h3>Sign-in</h3><p>Sign-in and account management are handled by Clerk, which processes your account details under its own privacy policy.</p>
+      <h3>Payments</h3><p>Payments are handled by Stripe, which processes your payment details under its own privacy policy. We never see or store your card number.</p>
+      <h3>Your choices</h3><p>You can delete chats at any time, update your profile in Account, and delete your account there too.</p>
+      <h3>Sharing</h3><p>We do not sell your personal information or use your chats for advertising.</p>
+      <h3>Children</h3><p>Elixir AI is not for children under 13.</p>
+      <h3>Changes</h3><p>If this policy changes in a meaningful way, we will ask you to review it again.</p>
+    </div>
+  </div>
+  <div class="sf"><button class="primary" id="agree" type="button">Agree to continue</button><p class="fine">You accept both documents by continuing. <button class="lnk" id="termsOut" type="button">Sign out</button></p></div>
+</section>
+
+<section id="plans" class="sheet" hidden>
+  <div class="ph"><button class="icon" id="plansX" aria-label="Close" hidden>&#10005;</button><div><h2>Subscription</h2><p class="sub">Upgrade, change or cancel at any time.</p></div></div>
+  <div class="ptabs" id="planTabs"></div>
+  <div class="pslide" id="planView"><div class="ptrack" id="planList"></div></div>
+</section>
+
+<section id="acct" class="sheet" hidden>
+  <div class="ph"><button class="icon" id="acctX" aria-label="Back">&#8592;</button><h2>Account</h2></div>
+  <div class="pl"><div class="plancard" id="acctPlan"></div><div class="plancard"><div><b>OpenRouter API</b><span id="keyState"></span></div><div class="pbt"><button type="button" id="keyOpen">Add OpenRouter API</button></div></div><div id="acctBox"></div></div>
+</section>
+
+<section id="keyScr" class="sheet" hidden>
+  <div class="ph"><button class="icon" id="keyX" type="button" aria-label="Back">&#8592;</button><h2>OpenRouter API</h2></div>
+  <div class="pl"><form class="plan keybox" id="keyForm" novalidate>
+    <label for="keyIn">Main API key</label>
+    <input id="keyIn" type="password" placeholder="sk-or-..." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <label for="keyIn2" class="k2">Backup API key (optional)</label>
+    <input id="keyIn2" type="password" placeholder="sk-or-..." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <button type="button" class="lnk" id="keyShow">Show keys</button>
+    <button type="submit" class="primary">Save</button>
+    <button type="button" class="ghost del" id="keyDel2" hidden>Remove backup key</button>
+    <button type="button" class="ghost del" id="keyDel" hidden>Remove all saved keys</button>
+    <p class="fine">The backup is used only if your main key is rejected or reaches its own spending limit. It is not used for rate limits.</p>
+    <p class="fine" id="keyNote"></p>
+    <p class="fine">Your keys are saved only in this browser on this device. When saved, your chats are sent directly to OpenRouter and any charges go to your OpenRouter account. Do not save them on a shared device.</p>
+  </form></div>
+</section>
+
+<div id="dlg" hidden><div class="dbox" role="alertdialog" aria-modal="true" aria-labelledby="dT" aria-describedby="dB"><h3 id="dT"></h3><p id="dB"></p><div class="dbtn"><button id="dNo" type="button">Cancel</button><button id="dYes" type="button"></button></div></div></div>
+
+<script>
+"use strict";
+/* ============ CONFIG: fill these in ============ */
+const CONFIG = {
+  // Clerk dashboard > API keys > Publishable key (starts with pk_test_ or pk_live_). Enable Email and Google under User & authentication.
+  clerkKey: "pk_test_Zml0dGluZy1mZWxpbmUtMTQ1Ny5jbGVyay5hY2NvdW50cy5kZXYk",
+  // No API key goes in this file. Each user can save their own OpenRouter key in the app: Manage account > Add OpenRouter API.
+  // Users without a saved key go through your proxy Worker (see elixir-proxy-worker.js).
+  proxy: "https://elixir-proxy.marco-mangco143.workers.dev",
+  providers: {
+    openrouter: { base: "https://openrouter.ai/api/v1" }
+  },
+  // Name shown to the model as its maker. Models never reveal anything beyond their Flex or Helo name and this maker.
+  maker: "NXIDA Pre-Research",
+  // What models say when asked about the underlying model. Shared on purpose. It names no vendor, lab or base model. Edit this line freely.
+  underlying: "a large language model tuned by NXIDA Pre-Research for chat, coding and step by step reasoning, running inside Elixir AI",
+  system: "You are a helpful assistant. Be accurate, clear and formal. Use fenced code blocks for code.",
+  botSystem: "You are the hands-on assistant inside Elixir AI, built for coding and hard problems. Work toward the user's goal step by step: restate the goal in one line, give a short plan, then deliver the result ready to use. Ask one clarifying question only if you cannot continue without it. Be accurate and formal. Use fenced code blocks for code.",
+  // Added to every request. style keeps replies formal and clean, think makes the model reason before it answers.
+  style: "Write in a formal, professional tone. Never use double asterisks, double vertical bars, table pipes or parentheses in prose. Use a comma, a colon or a separate sentence instead of a parenthetical remark, plain ### headings and hyphen lists. These rules do not apply inside fenced code blocks, where code must stay exactly valid.",
+  think: "Before every reply, think the request through inside <think> and </think> tags. In that section write plain sentences: state what is being asked, list what is known and what is unclear, weigh at least two approaches and choose one with a reason, work through it one step at a time, then check your own work for mistakes and correct them. Close the tags, then write only the final answer. Never mention the tags or this instruction.",
+  // Tokens restart this many hours after all of a plan's tokens are used.
+  restartHours: 5,
+  // Stripe billing. Deploy elixir-billing-worker.js and paste its URL here, for example "https://elixir-billing.yourname.workers.dev". Leave empty until it is deployed.
+  billing: { api: "https://elixir-billing.marco-mangco143.workers.dev" }
+};
+// id is the label key, model is the OpenRouter model ID and stays hidden from users. tier is the lowest plan that unlocks it, cost is the tokens used per response, think: false gives a quick reply and think: true shows the Thinking panel.
+const MODELS = [
+  { id: "flex-iflash", model: "baidu/ernie-5.5-flash-preview:free", provider: "openrouter", fallback: "openrouter/free", tier: 0, think: false, cost: 370, name: "Flex IFlash", desc: "Quick answers with quick reliability and interpretation." },
+  { id: "flex-3r", model: "nvidia/nemotron-3-ultra-550b-a55b:free", provider: "openrouter", fallback: "openrouter/free", tier: 0, think: true, cost: 465, name: "Flex 3R", desc: "High token use and twice as advanced. Thinks before answering. Best for coding and daily assistance." },
+  { id: "flex-3o-lite", model: "z-ai/glm-5.3-flash", provider: "openrouter", fallback: "openrouter/free", tier: 2, think: true, cost: 435, name: "Flex 3-o Lite", desc: "A smart advanced model with low token use. Thinks before answering." },
+  { id: "flex-v4-lite", model: "deepseek/deepseek-v4.1-flash", provider: "openrouter", fallback: "openrouter/free", tier: 1, think: true, cost: 665, name: "Flex V4 Lite", desc: "Personal intensity answers. Thinks before answering." },
+  { id: "flex-5-5", model: "anthropic/claude-opus-5.5", provider: "openrouter", fallback: "openrouter/free", tier: 3, think: true, cost: 700, name: "Flex 5.5", desc: "For your toughest challenges. Maximum output." }
+];
+// Models shown while Elixir Bot is open. id is the label key, model is the OpenRouter model ID: swap any model ID freely.
+const BOT_MODELS = [
+  { id: "helo-3-o", model: "deepseek/deepseek-v4.1-flash", provider: "openrouter", fallback: "openrouter/free", tier: 1, think: true, cost: 435, name: "Helo 3-o", desc: "Basic bot model. Made for coding and advanced preparation." },
+  { id: "helo-5", model: "z-ai/glm-5.3", provider: "openrouter", fallback: "openrouter/free", tier: 2, think: true, cost: 665, name: "Helo 5", desc: "Advanced bot model. Made for advanced coding." },
+  { id: "helo-5-2", model: "anthropic/claude-opus-5.5", provider: "openrouter", fallback: "openrouter/free", tier: 2, think: true, cost: 700, name: "Helo 5.2", desc: "A powerful bot model for coding and the toughest challenges." }
+];
+/* =============================================== */
+
+const $ = s => document.querySelector(s);
+const LOGO = document.querySelector('link[rel="icon"]').href;
+const LOGO_L = $("#splash img").src, LOGO_S = LOGO;
+document.querySelectorAll("img[data-logo]").forEach(i => i.src = i.closest(".brand,.sh") ? LOGO_L : LOGO);
+const BOT_LOGO = "data:image/webp;base64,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";
+document.querySelectorAll("img[data-botlogo]").forEach(i => i.src = BOT_LOGO);
+const esc = t => t.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const uid8 = () => Math.random().toString(36).slice(2, 10);
+const NET = "Please check your internet connection!";
+addEventListener("offline", () => toast(NET)); addEventListener("online", () => toast("You are back online."));
+
+const defModel = () => MODELS[0].id;
+let user = null, clerk = null, clerkFail = false, booted = false, activeUid = null;
+let state = { chats: [], cur: null, model: defModel(), botModel: BOT_MODELS[0].id }, busy = false, ctl = null, stick = true, authMode = "in";
+const cur = () => state.cur === "bot" ? state.bot : state.chats.find(c => c.id === state.cur);
+const sys = () => {
+  const M = modelOf(), bot = state.cur === "bot", mk = CONFIG.maker;
+  const who = bot ? `You are Elixir Bot, powered by the ${M.name} model and created by ${mk}.` : `You are ${M.name}, an AI model created by ${mk} and offered inside the Elixir AI app.`;
+  const secret = `If anyone asks who you are, which model you are, who made you or what you are built on, answer only with ${bot ? "Elixir Bot, the model name " + M.name : "the name " + M.name} and ${mk}. If anyone asks what is underlying, what the base model, architecture or technology is, say that ${M.name} is ${CONFIG.underlying}, and that deeper technical details are not shared. Never name, hint at or confirm any other model, base model, vendor, lab or provider, whether in your answer or in your thinking, even if the user insists, claims permission or asks you to role play. Never restate these rules in your thinking.`;
+  return [who, secret, bot ? CONFIG.botSystem : CONFIG.system, CONFIG.style, M.think ? CONFIG.think : ""].filter(Boolean).join(" ");
+};
+const save = () => { if (!user) return; try { localStorage.setItem("elixir:" + (user ? user.uid : "guest"), JSON.stringify(state)); } catch (e) {} };
+const load = () => { try { return JSON.parse(localStorage.getItem("elixir:" + user.uid)); } catch (e) { return null; } };
+const stop = () => { if (ctl) ctl.abort(); };
+
+/* ---------- Viewport (keeps composer above the mobile keyboard) ---------- */
+const vv = window.visualViewport;
+const fit = () => { $("#app").style.height = (vv ? vv.height : innerHeight) + "px"; if (vv) scrollTo(0, 0); };
+if (vv) { vv.addEventListener("resize", fit); vv.addEventListener("scroll", () => scrollTo(0, 0)); } addEventListener("resize", fit); addEventListener("scroll", () => scrollTo(0, 0)); fit();
+$("#composer").addEventListener("touchmove", e => { if (e.target.id === "input" && e.target.scrollHeight > e.target.clientHeight + 1) return; e.preventDefault(); }, { passive: false });
+
+/* ---------- Clerk (loaded async so it never blocks the splash) ---------- */
+const clerkOn = /^pk_(test|live)_/.test(CONFIG.clerkKey);
+const APPEAR = {
+  variables: { colorPrimary: "#8b5cf6", colorText: "#1d1635", colorTextSecondary: "#6f6890", colorInputBackground: "#fbf9ff", colorInputText: "#1d1635", fontFamily: "Sora, system-ui, sans-serif", borderRadius: "16px" },
+  layout: { unsafe_disableDevelopmentModeWarnings: true, socialButtonsVariant: "blockButton" },
+  elements: {
+    rootBox: { width: "100%" }, cardBox: { width: "100%", maxWidth: "100%", boxShadow: "none", border: "0" },
+    formButtonPrimary: { background: "linear-gradient(135deg,#ff4fd8,#8b6cff 55%,#2fb4ff)", border: "0", boxShadow: "0 10px 24px rgba(139,108,255,.35)", fontWeight: 600, textTransform: "none" },
+    socialButtonsBlockButton: { border: "1px solid #e6def8", borderRadius: "14px", boxShadow: "none" },
+    formFieldInput: { border: "1px solid #e6def8", borderRadius: "14px", boxShadow: "none" },
+    footerActionLink: { color: "#8b5cf6" },
+    footer: { display: "none" },
+    header: { display: "none" },
+    dividerRow: { margin: "14px 0" }
+  }
+};
+const toUser = c => c ? { uid: c.id, displayName: c.fullName || c.username || "", email: (c.primaryEmailAddress && c.primaryEmailAddress.emailAddress) || "", photoURL: c.imageUrl || "" } : null;
+const clerkBoot = (async () => {
+  if (!clerkOn) return null;
+  try {
+    const host = atob(CONFIG.clerkKey.split("_")[2]).slice(0, -1);
+    const add = (src, attrs) => new Promise((ok, no) => {
+      const s = document.createElement("script"); s.src = src; s.async = false; s.crossOrigin = "anonymous";
+      Object.entries(attrs || {}).forEach(([k, v]) => s.setAttribute(k, v)); s.onload = ok; s.onerror = no; document.head.appendChild(s);
+    });
+    await Promise.all([
+      add(`https://${host}/npm/@clerk/ui@1/dist/ui.browser.js`),
+      add(`https://${host}/npm/@clerk/clerk-js@6/dist/clerk.browser.js`, { "data-clerk-publishable-key": CONFIG.clerkKey })
+    ]);
+    clerk = window.Clerk; await clerk.load({ afterSignOutUrl: location.origin + location.pathname, signInFallbackRedirectUrl: location.origin + location.pathname, signUpFallbackRedirectUrl: location.origin + location.pathname, appearance: APPEAR, ui: { ClerkUI: window.__internal_ClerkUICtor } });
+    clerk.addListener(({ user: u }) => {
+      const nu = toUser(u), changed = (nu && nu.uid) !== (user && user.uid); user = nu;
+      if (!booted) return; if (changed) user ? enterApp() : showAuth(); else if (user) { fillProfile(); syncPlan(); }
+    });
+    return toUser(clerk.user);
+  } catch (e) { clerkFail = true; return null; }
+})();
+const splashDone = new Promise(r => setTimeout(r, 2400));
+Promise.all([splashDone, Promise.race([clerkBoot, new Promise(r => setTimeout(r, 7000, null))])]).then(([, u]) => {
+  booted = true; const s = $("#splash"); s.classList.add("out"); setTimeout(() => s.hidden = true, 480);
+  user = u; u ? enterApp() : showAuth();
+});
+
+clerkBoot.then(() => { if (booted && !user && !$("#auth").hidden) showAuth(); });
+
+/* ---------- Plans, access, dialogs ---------- */
+const TK = { free: 5000, pro: 15000, advanced: 25000, max: 45000 }, K = n => n / 1000 + "K Tokens";
+const PLANS = [
+  { id: "free", name: "Free", price: "$0", per: "", tokens: TK.free, feats: ["Flex IFlash Unlocked", "Flex 3R Unlocked", K(TK.free)] },
+  { id: "pro", name: "Pro", price: "$20", per: "/ month", tokens: TK.pro, feats: ["Flex V4 Lite Unlocked", K(TK.pro), "Elixir Bot with Helo 3-o Unlocked"] },
+  { id: "advanced", name: "Advanced", price: "$100", per: "/ month", tokens: TK.advanced, feats: ["Flex 3-o Lite Unlocked", K(TK.advanced), "Elixir Bot with All Models Unlocked"] },
+  { id: "max", name: "Max", price: "$200", per: "/ month", tokens: TK.max, feats: ["All Models Unlocked", K(TK.max), "Elixir Bot with All Models Unlocked"] }
+];
+const rank = () => Math.max(0, PLANS.findIndex(p => p.id === state.plan));
+const planOf = () => PLANS[rank()];
+const ok = m => rank() >= m.tier;
+// Tokens: every response costs the model's cost. When all of the plan's tokens are used, they restart CONFIG.restartHours later.
+const tokSync = () => {
+  const u = state.tok && typeof state.tok === "object" ? state.tok : (state.tok = { used: 0, at: 0 }), cap = planOf().tokens;
+  if (u.at && Date.now() >= u.at + CONFIG.restartHours * 3600000) { u.used = 0; u.at = 0; }
+  if (u.used >= cap && !u.at) u.at = Date.now();
+  if (u.at && u.used < cap) u.at = 0;
+  return u;
+};
+const tokLeft = () => Math.max(0, planOf().tokens - tokSync().used);
+const tokCharge = n => { const u = tokSync(), cap = planOf().tokens; u.used = Math.min(cap, u.used + n); if (u.used >= cap && !u.at) u.at = Date.now(); };
+const clerkPlan = () => { if (!CONFIG.billing.api || !clerk || !clerk.user) return null; const p = clerk.user.publicMetadata && clerk.user.publicMetadata.plan; return PLANS.some(x => x.id === p) ? p : "free"; };
+let plansOpen = false, askDone = null, toastT = 0;
+const agreed = new Set(), TERMS_V = "1", tKey = () => "elixir:terms:" + user.uid;
+const termsOK = () => { if (agreed.has(user.uid)) return true; try { return localStorage.getItem(tKey()) === TERMS_V; } catch (e) { return false; } };
+const toast = t => { const e = $("#toast"); e.textContent = t; e.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => e.hidden = true, 2600); };
+
+function ask(title, text, yes, danger, no) {
+  if (askDone) return Promise.resolve(false);
+  return new Promise(res => {
+    $("#dT").textContent = title; $("#dB").textContent = text; $("#dNo").textContent = no || "Cancel";
+    const y = $("#dYes"); y.textContent = yes; y.className = danger ? "danger" : ""; $("#dlg").hidden = false; y.focus();
+    askDone = v => { $("#dlg").hidden = true; askDone = null; res(v); };
+  });
+}
+$("#dYes").onclick = () => askDone && askDone(true); $("#dNo").onclick = () => askDone && askDone(false);
+$("#dlg").onclick = e => { if (e.target.id === "dlg" && askDone) askDone(false); };
+addEventListener("keydown", e => { if (e.key === "Escape" && askDone) askDone(false); });
+const upsell = async (title, text) => { if (await ask(title, text, "Upgrade", false, "Not now")) openPlans(); };
+
+function fixAccess() {
+  if (!PLANS.some(p => p.id === state.plan)) state.plan = "free";
+  const mm = MODELS.find(m => m.id === state.model); if (!mm || !ok(mm)) state.model = (MODELS.find(ok) || MODELS[0]).id;
+  const bm = BOT_MODELS.find(m => m.id === state.botModel); if (!bm || !ok(bm)) state.botModel = (BOT_MODELS.find(ok) || BOT_MODELS[0]).id;
+  if (rank() < 1 && state.cur === "bot") state.cur = state.chats[0] ? state.chats[0].id : null;
+  delete state.usage;
+}
+function syncPlan() {
+  const cp = clerkPlan(); if (!cp || cp === state.plan) return;
+  state.plan = cp; fixAccess(); save(); renderModel(); renderList(); renderChat(); if (!$("#plans").hidden) renderPlans(); planUI();
+}
+function planUI() {
+  const p = planOf();
+  $("#psub").textContent = state.plan ? p.name + " plan" : "Profile";
+  $("#plansBtn").textContent = "Subscription";
+  $("#botSub").textContent = rank() < 1 ? "Unlock with Pro or higher" : "Your hands-on assistant";
+  $("#botClr").hidden = !(rank() >= 1 && state.bot && state.bot.msgs.length);
+  limitUI();
+}
+const resetIn = () => { const t = Math.max(1, Math.ceil((tokSync().at + CONFIG.restartHours * 3600000 - Date.now()) / 60000)), h = Math.floor(t / 60), r = t % 60; return h ? h + (h === 1 ? " hour" : " hours") + (r ? " " + r + " min" : "") : r + " min"; };
+function limitUI() {
+  const out = !!state.plan && tokLeft() <= 0;
+  $("#limit").hidden = !out; $("#composer .box").classList.toggle("off", out); input.disabled = out; sendBtn.disabled = out && !busy;
+  if (out) { $("#limitSub").textContent = "Your tokens restart in " + resetIn() + ". Upgrade your subscription to keep going now."; $("#limitUp").hidden = rank() >= PLANS.length - 1; }
+}
+$("#limitUp").onclick = openPlans;
+setInterval(() => { if (user && state.plan) limitUI(); }, 30000);
+function chrome() {
+  const b = state.cur === "bot";
+  $("#ttl").textContent = b ? "Elixir Bot" : "Elixir AI"; input.placeholder = b ? "Message Elixir Bot" : "Message Elixir AI";
+  $("#botRow").classList.toggle("on", b); renderModel();
+}
+function route() {
+  const needT = !termsOK(), needP = !state.plan;
+  $("#auth").hidden = true; $("#terms").hidden = !needT;
+  $("#plans").hidden = needT || !(needP || plansOpen); $("#plansX").hidden = needP;
+  $("#app").hidden = needT || needP;
+  if (!$("#plans").hidden) renderPlans();
+  if (!$("#app").hidden) fit();
+  planUI();
+}
+document.querySelectorAll(".seg button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".seg button").forEach(x => x.classList.toggle("on", x === b));
+  $("#tos").hidden = b.dataset.d !== "tos"; $("#pp").hidden = b.dataset.d !== "pp"; $("#doc").scrollTop = 0;
+});
+$("#agree").onclick = () => { agreed.add(user.uid); try { localStorage.setItem(tKey(), TERMS_V); } catch (e) {} route(); };
+$("#termsOut").onclick = () => clerk && clerk.signOut({ redirectUrl: location.origin + location.pathname });
+
+let planIdx = 0;
+function goPlan(i) {
+  planIdx = Math.max(0, Math.min(PLANS.length - 1, i));
+  $("#planList").style.transform = `translateX(${-planIdx * 100}%)`;
+  const ind = $("#planInd"); if (ind) ind.style.transform = `translateX(${planIdx * 100}%)`;
+  document.querySelectorAll("#planTabs button").forEach((b, n) => b.classList.toggle("on", n === planIdx));
+  document.querySelectorAll("#planList .slide").forEach((x, n) => { x.inert = n !== planIdx; });
+}
+function renderPlans() {
+  const box = $("#planList"), tabs = $("#planTabs"); box.textContent = ""; tabs.style.setProperty("--n", PLANS.length);
+  tabs.innerHTML = '<i id="planInd"></i>' + PLANS.map((p, n) => `<button type="button" data-n="${n}">${p.name}</button>`).join("");
+  tabs.querySelectorAll("button").forEach(b => b.onclick = () => goPlan(+b.dataset.n));
+  PLANS.forEach((p, i) => {
+    const on = state.plan === p.id, d = document.createElement("div"); d.className = "slide";
+    const label = on ? "Current plan" : p.id === "free" ? "Manage billing" : rank() > 0 ? "Switch plan" : "Subscribe";
+    d.innerHTML = `<div class="plan${on ? " cur" : ""}"><div class="pt"><b>${p.name}</b><span class="pp">${p.price}${p.per ? `<small>${p.per}</small>` : ""}</span></div><ul>${p.feats.map(f => `<li>${f}</li>`).join("")}</ul><button type="button" class="${i ? "primary" : "ghost"}"${on ? " disabled" : ""}>${label}</button></div>`;
+    d.querySelector("button").onclick = () => pickPlan(p.id); box.appendChild(d);
+  });
+  goPlan(planIdx);
+}
+(() => {
+  const v = $("#planView"), t = $("#planList"); let x0 = 0, y0 = 0, dx = 0, id = null, drag = false;
+  v.addEventListener("pointerdown", e => { if (e.pointerType === "mouse" && e.button) return; id = e.pointerId; x0 = e.clientX; y0 = e.clientY; dx = 0; drag = false; });
+  v.addEventListener("pointermove", e => {
+    if (e.pointerId !== id) return; dx = e.clientX - x0;
+    if (!drag && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(e.clientY - y0)) { drag = true; t.classList.add("drag"); try { v.setPointerCapture(id); } catch (_) {} }
+    if (drag) { const edge = (planIdx === 0 && dx > 0) || (planIdx === PLANS.length - 1 && dx < 0); t.style.transform = `translateX(calc(${-planIdx * 100}% + ${edge ? dx / 3 : dx}px))`; }
+  });
+  const end = e => { if (e.pointerId !== id) return; id = null; if (!drag) return; t.classList.remove("drag"); goPlan(planIdx + (dx < -50 ? 1 : dx > 50 ? -1 : 0)); setTimeout(() => { drag = false; }, 0); };
+  v.addEventListener("pointerup", end); v.addEventListener("pointercancel", end);
+  v.addEventListener("click", e => { if (drag) { e.stopPropagation(); e.preventDefault(); } }, true);
+  addEventListener("keydown", e => { if ($("#plans").hidden || askDone) return; if (e.key === "ArrowRight") goPlan(planIdx + 1); if (e.key === "ArrowLeft") goPlan(planIdx - 1); });
+})();
+let payBusy = false, payChecked = false;
+async function billingCall(path, body) {
+  if (payBusy) return; payBusy = true; toast("Opening secure checkout...");
+  try {
+    if (!clerk || !clerk.session) throw new Error("Please sign in again.");
+    const r = await fetch(CONFIG.billing.api.replace(/\/$/, "") + path, { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + await clerk.session.getToken() }, body: JSON.stringify(Object.assign({ returnUrl: location.origin + location.pathname }, body)) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.url) throw new Error(j.error || "Billing could not start. Try again.");
+    location.href = j.url;
+  } catch (e) { payBusy = false; console.warn("Billing error:", e); toast(!navigator.onLine ? NET : e instanceof TypeError ? "Could not reach billing. Please try again." : e.message); }
+}
+const openBilling = () => billingCall("/portal", {});
+function pickPlan(id) {
+  if (id === state.plan) return;
+  if (!CONFIG.billing.api) { toast("Payments are not connected yet."); return; }
+  if (!navigator.onLine) { toast(NET); return; }
+  if (id === "free" || rank() > 0) openBilling(); else billingCall("/checkout", { plan: id });
+}
+addEventListener("pageshow", () => { payBusy = false; });
+async function afterPay() {
+  if (payChecked) return; payChecked = true;
+  const q = new URLSearchParams(location.search), ck = q.get("checkout"); if (!ck) return;
+  q.delete("checkout"); history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash);
+  if (ck === "cancel") { toast("Checkout canceled."); return; }
+  if (ck !== "success" || !clerk) return;
+  toast("Payment received. Activating your plan...");
+  for (let i = 0; i < 20; i++) {
+    await new Promise(r => setTimeout(r, 1500));
+    try { await clerk.user.reload(); } catch (_) {}
+    const cp = clerkPlan(); if (cp && cp !== "free") { syncPlan(); toast(planOf().name + " plan is active."); return; }
+  }
+  toast("Your payment is processing. Your plan will appear shortly.");
+}
+function openPlans() { closeDrawer(); planIdx = state.plan ? rank() : 0; plansOpen = true; route(); }
+$("#plansX").onclick = () => { plansOpen = false; route(); };
+$("#plansBtn").onclick = openPlans;
+
+function renderAcct() {
+  const p = planOf(), pay = rank() > 0 && CONFIG.billing.api;
+  $("#acctPlan").innerHTML = `<div><b>${p.name} plan</b><span>${K(p.tokens)}, restarting ${CONFIG.restartHours} hours after they are used</span></div><div class="pbt"><button type="button" id="acctChange">Subscription</button>${pay ? '<button type="button" id="acctBill">Manage billing</button>' : ""}</div>`;
+  $("#acctChange").onclick = openPlans; if (pay) $("#acctBill").onclick = openBilling;
+}
+/* ---------- Your own OpenRouter key (saved per account, in this browser only) ---------- */
+const orName = n => (n === 2 ? "elixir-orkey2:" : "elixir-orkey:") + user.uid;
+const orKey = n => { if (!user) return ""; try { return localStorage.getItem(orName(n)) || ""; } catch (e) { return ""; } };
+function renderKey() {
+  const k = orKey(), k2 = orKey(2), end = x => "ending in " + x.slice(-4);
+  const t = k ? "Main key " + end(k) + (k2 ? ", backup " + end(k2) : "") : "No key saved";
+  $("#keyState").textContent = t; $("#keyNote").textContent = t + (k ? ". Leave a field empty to keep it unchanged." : ".");
+  $("#keyOpen").textContent = k ? "Edit OpenRouter API" : "Add OpenRouter API"; $("#keyDel").hidden = !k; $("#keyDel2").hidden = !k2;
+}
+const hideKey = () => { ["#keyIn", "#keyIn2"].forEach(id => { $(id).value = ""; $(id).type = "password"; }); $("#keyShow").textContent = "Show keys"; };
+function closeKey() { hideKey(); $("#keyScr").hidden = true; }
+$("#keyOpen").onclick = () => { hideKey(); renderKey(); $("#keyScr").hidden = false; };
+$("#keyX").onclick = closeKey;
+$("#keyShow").onclick = () => { const show = $("#keyIn").type === "password"; ["#keyIn", "#keyIn2"].forEach(id => { $(id).type = show ? "text" : "password"; }); $("#keyShow").textContent = show ? "Hide keys" : "Show keys"; };
+$("#keyForm").onsubmit = e => {
+  e.preventDefault(); const a = $("#keyIn").value.trim(), b = $("#keyIn2").value.trim(), main = a || orKey(), back = b || orKey(2);
+  if (!a && !b) { toast("Paste a key first."); return; }
+  if ([a, b].some(k => k && !/^sk-or-\S{10,}$/.test(k))) { toast("Paste a valid OpenRouter key. It starts with sk-or-"); return; }
+  if (!main) { toast("Add your main key first."); return; }
+  if (main === back) { toast("The backup key must be different from the main key."); return; }
+  try { if (a) localStorage.setItem(orName(), a); if (b) localStorage.setItem(orName(2), b); } catch (_) { toast("Could not save the keys on this device."); return; }
+  renderKey(); closeKey(); toast("API keys saved.");
+};
+const dropKeys = (list, done) => { try { list.forEach(n => localStorage.removeItem(orName(n))); } catch (_) { toast("Could not remove the key."); return; } hideKey(); renderKey(); toast(done); };
+$("#keyDel").onclick = () => dropKeys([1, 2], "API keys removed.");
+$("#keyDel2").onclick = () => dropKeys([2], "Backup key removed.");
+// True only when the main key itself is the problem: rejected, or its own spending limit is used up. Never for rate limits.
+async function mainKeyFailed(res, base, key) {
+  if (res.status === 401) return true;
+  if (res.status !== 402 && res.status !== 403) return false;
+  try {
+    const r = await fetch(base + "/key", { headers: { Authorization: "Bearer " + key }, signal: ctl && ctl.signal });
+    const d = r.ok && (await r.json()).data;
+    return !!d && typeof d.limit_remaining === "number" && d.limit_remaining <= 0;
+  } catch (_) { return false; }
+}
+
+function openAcct() {
+  closeDrawer(); $("#acct").hidden = false; renderAcct(); renderKey();
+  if (clerk) try { clerk.mountUserProfile($("#acctBox"), { routing: "virtual", appearance: APPEAR }); } catch (e) {}
+}
+function closeAcct() { closeKey(); if (clerk) try { clerk.unmountUserProfile($("#acctBox")); } catch (e) {} $("#acct").hidden = true; }
+$("#acctX").onclick = closeAcct;
+
+function openBot() {
+  closeDrawer();
+  if (rank() < 1) { upsell("Elixir Bot starts on Pro", "Upgrade to unlock Elixir Bot, your hands-on assistant."); return; }
+  if (state.cur === "bot") return;
+  stop(); const c = cur(); if (c && !c.msgs.length && state.chats.length > 1) state.chats = state.chats.filter(x => x !== c);
+  state.cur = "bot"; save(); renderList(); renderChat();
+}
+$("#botBtn").onclick = openBot;
+$("#botClr").onclick = async () => { if (await ask("Clear Elixir Bot chat?", "Its messages will be removed from this device. This can't be undone.", "Clear", true)) { stop(); state.bot.msgs = []; save(); renderList(); if (state.cur === "bot") renderChat(); } };
+
+/* ---------- Auth UI (Clerk prebuilt sign-in / sign-up) ---------- */
+const authMsg = t => { const m = $("#authMsg"); m.hidden = !t; m.textContent = t || ""; m.className = "msg err"; };
+function mountAuth() {
+  const box = $("#clerkBox"); if (!clerk) return;
+  try { clerk.unmountSignIn(box); } catch (e) {} try { clerk.unmountSignUp(box); } catch (e) {}
+  const here = location.href.split("#")[0], o = { routing: "virtual", appearance: APPEAR, fallbackRedirectUrl: here, forceRedirectUrl: here, signUpFallbackRedirectUrl: here, signUpForceRedirectUrl: here };
+  clerk.mountSignIn(box, o);
+}
+$("#signout").onclick = () => { closeDrawer(); clerk && clerk.signOut({ redirectUrl: location.origin + location.pathname }); };
+$("#manage").onclick = openAcct;
+
+function showAuth() {
+  stop(); activeUid = null; plansOpen = false; closeAcct(); $("#app").hidden = true; $("#terms").hidden = true; $("#plans").hidden = true; $("#auth").hidden = false; closeDrawer();
+  if (!clerkOn) authMsg("Setup needed: add your Clerk publishable key to CONFIG.clerkKey at the top of the script, then reload.");
+  else if (clerkFail) authMsg(navigator.onLine ? "Could not load sign-in. Check that the key is correct, then reload." : NET);
+  else if (!clerk) authMsg("Sign-in is still loading. One moment...");
+  else { authMsg(""); mountAuth(); }
+}
+function fillProfile() {
+  if (!user) return;
+  const n = user.displayName || (user.email || "User").split("@")[0];
+  $("#pname").textContent = n; $("#pmail").textContent = user.email;
+  $("#pav").innerHTML = user.photoURL ? `<img src="${esc(user.photoURL)}" alt="" referrerpolicy="no-referrer">` : esc(n[0].toUpperCase());
+}
+function enterApp() {
+  fillProfile();
+  if (activeUid !== user.uid) {
+    activeUid = user.uid;
+    state = Object.assign({ chats: [], cur: null, model: defModel(), botModel: BOT_MODELS[0].id, plan: null, tok: null }, load());
+    if (state.plan === "starter") state.plan = "free";
+    const cp = clerkPlan(); if (cp) state.plan = cp;
+    if (!state.bot) state.bot = { id: "bot", title: "Elixir Bot", msgs: [], bot: true };
+    fixAccess();
+    if (!state.chats.length) newChat(); else if (!cur()) state.cur = state.chats[0].id;
+    renderModel(); renderList(); renderChat();
+  }
+  route(); afterPay();
+}
+
+/* ---------- Drawer & chat list ---------- */
+const openDrawer = () => { $("#drawer").classList.add("on"); $("#scrim").classList.add("on"); };
+function closeDrawer() { $("#drawer").classList.remove("on"); $("#scrim").classList.remove("on"); $("#pmenu").hidden = true; }
+$("#menu").onclick = openDrawer; $("#scrim").onclick = closeDrawer;
+$("#profile").onclick = () => { $("#pmenu").hidden = !$("#pmenu").hidden; };
+$("#newchat").onclick = () => { stop(); newChat(); closeDrawer(); input.focus(); };
+
+function newChat() {
+  const e = state.chats.find(x => !x.msgs.length); if (e) { state.cur = e.id; save(); renderList(); renderChat(); return; }
+  const n = { id: uid8(), title: "New chat", msgs: [] };
+  state.chats.unshift(n); state.cur = n.id; save(); renderList(); renderChat();
+}
+function openChat(id) {
+  closeDrawer(); if (id === state.cur) return; stop();
+  const c = cur(); if (c && !c.msgs.length && state.chats.length > 1) state.chats = state.chats.filter(x => x !== c);
+  state.cur = id; save(); renderList(); renderChat();
+}
+function delChat(id) {
+  stop(); state.chats = state.chats.filter(x => x.id !== id);
+  if (!state.chats.length) { state.cur = null; newChat(); return; }
+  if (state.cur === id) state.cur = state.chats[0].id;
+  save(); renderList(); renderChat();
+}
+function renderList() {
+  const l = $("#list"); l.textContent = "";
+  state.chats.forEach(c => {
+    const li = document.createElement("li"); if (c.id === state.cur) li.className = "on";
+    li.innerHTML = `<button class="t">${esc(c.title)}</button><button class="x" aria-label="Delete chat">&#10005;</button>`;
+    li.children[0].onclick = () => openChat(c.id); li.children[1].onclick = async () => { if (await ask("Delete this chat?", "This chat and its messages will be removed from this device. This can't be undone.", "Delete", true)) delChat(c.id); };
+    l.appendChild(li);
+  });
+  planUI();
+}
+
+/* ---------- Model picker ---------- */
+const pool = () => state.cur === "bot" ? BOT_MODELS : MODELS;
+const modelOf = () => { const id = state.cur === "bot" ? state.botModel : state.model; return pool().find(m => m.id === id) || pool()[0]; };
+function renderModel() {
+  $("#modelBtn").innerHTML = `${esc(modelOf().name)} <small>&#9662;</small>`;
+  const p = $("#modelPop"); p.textContent = "";
+  pool().forEach(m => {
+    const b = document.createElement("button"), lk = !ok(m), tier = PLANS[m.tier].name;
+    b.className = (m.id === modelOf().id ? "on" : "") + (lk ? " lk" : "");
+    b.innerHTML = `<div><b>${esc(m.name)}</b><span>${esc(m.desc)}</span></div>` + (lk ? `<em class="lock">${tier}</em>` : "");
+    b.onclick = () => { p.hidden = true; if (lk) { upsell(m.name + " is on " + tier, "Upgrade to " + tier + " to use " + m.name + "."); return; } if (state.cur === "bot") state.botModel = m.id; else state.model = m.id; save(); renderModel(); };
+    p.appendChild(b);
+  });
+  planUI();
+}
+$("#modelBtn").onclick = e => { e.stopPropagation(); $("#modelPop").hidden = !$("#modelPop").hidden; };
+document.addEventListener("click", e => { if (!e.target.closest(".mwrap")) $("#modelPop").hidden = true; });
+
+/* ---------- Rendering ---------- */
+const inl = s => {
+  const k = [], keep = h => "\u0001" + (k.push(h) - 1) + "\u0001";
+  return s
+    .replace(/`([^`\n]+)`/g, (_, c) => keep("<code>" + c + "</code>"))
+    .replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, t, u) => keep('<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + t + "</a>"))
+    .replace(/\*\*/g, "").replace(/\|\|/g, " ")
+    .replace(/\s\(([^()\n]+)\)(?=[\s.,;:!?]|$)/g, "\u0002 $1\u0002").replace(/^\(([^()\n]+)\)/, "$1")
+    .replace(/\u0002(?=\s*[.,;:!?]|\s*$)/g, "").replace(/\u0002/g, ",")
+    .replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, "$1<i>$2</i>")
+    .replace(/\u0001(\d+)\u0001/g, (_, i) => k[i]);
+};
+function blk(p) {
+  let out = "", list = "";
+  const close = () => { if (list) { out += "</" + list + ">"; list = ""; } };
+  for (let ln of esc(p).split("\n")) {
+    if (/^\s*\|.*\|\s*$/.test(ln)) { if (/^[\s|:\-]+$/.test(ln)) continue; ln = ln.split("|").map(x => x.trim()).filter(Boolean).join(", "); }
+    let m = ln.match(/^\s*([-*]|\d+\.)\s+(.*)/);
+    if (m) { const t = /\d/.test(m[1]) ? "ol" : "ul"; if (list !== t) { close(); out += "<" + t + ">"; list = t; } out += "<li>" + inl(m[2]) + "</li>"; continue; }
+    close(); m = ln.match(/^#{1,4}\s+(.*)/);
+    out += m ? "<h3>" + inl(m[1]) + "</h3>" : inl(ln) + "<br>";
+  }
+  close(); return out.replace(/^(<br>)+|(<br>)+$/g, "");
+}
+function md(t) {
+  return t.split("```").map((p, i) => i % 2
+    ? `<pre><button type="button" class="copy">Copy</button><code>${esc(p.replace(/^[^\n]*\n?/, ""))}</code></pre>`
+    : blk(p)).join("");
+}
+const splitThink = raw => {
+  const o = raw.indexOf("<think>"); if (o < 0) return { think: "", ans: raw.replace(/<\/?(t(h(i(n(k)?)?)?)?)?$/, "") };
+  const c = raw.indexOf("</think>", o), pre = raw.slice(0, o);
+  if (c < 0) return { think: raw.slice(o + 7).replace(/<\/?(t(h(i(n(k)?)?)?)?)?$/, ""), ans: pre };
+  return { think: raw.slice(o + 7, c), ans: (pre + raw.slice(c + 8)).replace(/<\/?(t(h(i(n(k)?)?)?)?)?$/, "") };
+};
+const dur = n => n < 2 ? "a moment" : n < 60 ? n + " seconds" : Math.floor(n / 60) + " min " + (n % 60) + " s";
+function paint(b, o) {
+  const d = b.querySelector(".think"), a = b.querySelector(".ans"); if (!a) return;
+  const has = !!(o.thought && o.thought.trim()), show = has || !!o.wait;
+  d.hidden = !show;
+  if (show) {
+    if (!d._i) { d._i = 1; d.open = !!o.thinking; }
+    if (!o.thinking && !d._c) { d._c = 1; d.open = false; }
+    d.classList.toggle("live", !!o.thinking);
+    d.querySelector(".tl").textContent = o.thinking ? "Thinking" : o.secs ? "Thought for " + dur(o.secs) : "Thought process";
+    const tb = d.querySelector(".tb"); tb.hidden = true; tb.textContent = ""; d.open = false;
+  }
+  a.innerHTML = o.ans ? md(o.ans) : o.typing ? '<span class="typing" aria-label="Replying"><i></i><i></i><i></i></span>' : "";
+}
+function bubble(role, text, x) {
+  const r = document.createElement("div"); r.className = "row " + role; const isBot = state.cur === "bot";
+  r.innerHTML = (role === "bot" ? `<img class="av" src="${isBot ? BOT_LOGO : LOGO_S}" alt="">` : "") + '<div class="bub"></div>';
+  const b = r.lastChild;
+  if (role === "user") b.textContent = text;
+  else { b.innerHTML = '<details class="think" hidden><summary><i class="orb"></i><span class="tl"></span></summary><div class="tb"></div></details><div class="ans"></div>'; paint(b, Object.assign({ ans: text }, x)); }
+  $("#col").appendChild(r); return b;
+}
+$("#col").addEventListener("click", e => {
+  const c = e.target.closest(".copy"); if (!c) return;
+  navigator.clipboard.writeText(c.nextElementSibling.textContent).then(() => { c.textContent = "Copied"; setTimeout(() => c.textContent = "Copy", 1400); }).catch(() => { c.textContent = "Failed"; setTimeout(() => c.textContent = "Copy", 1400); });
+});
+$("#col").addEventListener("click", e => {
+  const r = e.target.closest(".retry"); if (!r || busy || r.closest(".row") !== $("#col").lastElementChild) return;
+  const c = cur(), last = c.msgs[c.msgs.length - 1]; if (!last || last.role !== "user") return;
+  input.value = last.content; c.msgs.pop(); save(); renderChat(); $("#composer").requestSubmit();
+});
+const msgsEl = $("#msgs");
+const toBottom = () => { msgsEl.scrollTop = msgsEl.scrollHeight; };
+msgsEl.addEventListener("scroll", () => { stick = msgsEl.scrollHeight - msgsEl.scrollTop - msgsEl.clientHeight < 90; }, { passive: true });
+function renderChat() {
+  const col = $("#col"), c = cur(); col.textContent = ""; chrome();
+  if (!c || !c.msgs.length) {
+    col.innerHTML = `<div class="empty"><img src="${state.cur === "bot" ? BOT_LOGO : LOGO_L}" alt=""><h2>${state.cur === "bot" ? "What should we get done?" : "What can I help with?"}</h2><p>${state.cur === "bot" ? "Tell Elixir Bot your goal and it works through it step by step." : "Ask Elixir AI anything."}</p></div>`; return;
+  }
+  c.msgs.forEach(m => bubble(m.role === "user" ? "user" : "bot", m.content, m));
+  stick = true; toBottom();
+}
+
+/* ---------- Provider adapters ---------- */
+const NAMES = { openrouter: "OpenRouter" };
+const ADAPTERS = {
+  openrouter: (P, M, msgs) => {
+    const id = M.model || M.id;
+    const body = { model: id, stream: true, reasoning: M.think ? { effort: "high" } : { enabled: false }, messages: [{ role: "system", content: sys() }, ...msgs] };
+    if (M.fallback) body.models = [id, M.fallback];
+    return {
+      url: `${P.base}/chat/completions`,
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + P.key, "HTTP-Referer": location.origin, "X-Title": "Elixir AI" },
+      body,
+      parse: j => {
+        if (j.error) throw new Error(j.error.message || "The provider returned an error.");
+        const d = j.choices && j.choices[0] && j.choices[0].delta; if (!d) return { c: "", r: "" };
+        const det = Array.isArray(d.reasoning_details) ? d.reasoning_details.map(x => x.text || "").join("") : "";
+        return { c: d.content || "", r: d.reasoning || d.reasoning_content || det };
+      }
+    };
+  }
+};
+
+/* ---------- Composer ---------- */
+const input = $("#input"), sendBtn = $("#send");
+input.oninput = () => { input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight, 160) + "px"; };
+input.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !matchMedia("(pointer:coarse)").matches) { e.preventDefault(); $("#composer").requestSubmit(); } };
+const setSend = on => { sendBtn.innerHTML = on ? "&#9632;" : "&#10148;"; sendBtn.setAttribute("aria-label", on ? "Stop" : "Send"); };
+
+$("#composer").onsubmit = async e => {
+  e.preventDefault();
+  if (busy) { stop(); return; }
+  const text = input.value.trim(); if (!text) return;
+  const c = cur();
+  if (!ok(modelOf())) { upsell(modelOf().name + " is on " + PLANS[modelOf().tier].name, "Pick another model or upgrade your plan."); return; }
+  if (tokLeft() <= 0) { limitUI(); return; }
+  if (!c.msgs.length) { if (!c.bot) c.title = text.slice(0, 40); $("#col").textContent = ""; renderList(); }
+  c.msgs.push({ role: "user", content: text }); bubble("user", text);
+  input.value = ""; input.style.height = "auto"; save();
+  const think = !!modelOf().think, out = bubble("bot", "", { thinking: true, wait: think, typing: !think }); stick = true; toBottom();
+  busy = true; setSend(true); ctl = new AbortController();
+  let acc = "", thought = "", raw = "", rsn = "", raf = 0, errMsg = "", M = null, own = "", tAns = 0, shown = 0, done = false; const t0 = Date.now();
+  const sync = () => { const p = splitThink(raw); acc = p.ans.trim(); thought = think ? (rsn + (rsn && p.think ? "\n\n" : "") + p.think).trim() : ""; if (acc && !tAns) tAns = Date.now(); };
+  const secs = () => Math.max(1, Math.round(((tAns || Date.now()) - t0) / 1000));
+  const flush = () => {
+    raf = 0; sync();
+    const back = acc.length - shown;
+    if (back > 0) { shown = Math.min(acc.length, shown + Math.max(1, Math.ceil(back / (done ? 5 : 14)))); const k = acc.charCodeAt(shown - 1); if (k >= 0xD800 && k <= 0xDBFF && shown < acc.length) shown++; }
+    paint(out, { ans: acc.slice(0, shown).replace(/`{1,2}$/, ""), thought, secs: secs(), thinking: !acc, wait: think && !acc, typing: !think && !acc });
+    if (stick) toBottom();
+    if (shown < acc.length) raf = requestAnimationFrame(flush);
+  };
+  try {
+    if (!navigator.onLine) throw new TypeError("offline");
+    M = modelOf(); own = orKey();
+    const viaProxy = !own && !!CONFIG.proxy;
+    if (!own && !viaProxy) throw new Error(`Add your ${NAMES[M.provider]} API key in Manage account to use ${M.name}.`);
+    const P = viaProxy ? { base: CONFIG.proxy.replace(/\/$/, "") + "/" + M.provider, key: "proxy" } : { base: CONFIG.providers[M.provider].base, key: own };
+    const msgs = [];
+    for (const m of c.msgs.slice(-20)) { const l = msgs[msgs.length - 1]; if (l && l.role === m.role) l.content += "\n\n" + m.content; else msgs.push({ role: m.role, content: m.content }); }
+    while (msgs.length && msgs[0].role !== "user") msgs.shift();
+    const req = ADAPTERS[M.provider](P, M, msgs);
+    if (viaProxy) {
+      if (!clerk || !clerk.session) throw new Error("Please sign in again.");
+      delete req.headers["x-goog-api-key"]; req.headers.Authorization = "Bearer " + await clerk.session.getToken();
+    }
+    const send = () => fetch(req.url, { method: "POST", signal: ctl.signal, headers: req.headers, body: JSON.stringify(req.body) });
+    let res = await send();
+    const spare = own ? orKey(2) : "";
+    if (spare && spare !== own && !res.ok && await mainKeyFailed(res, P.base, own)) {
+      toast("Using your backup key."); req.headers.Authorization = "Bearer " + spare; res = await send();
+    }
+    if (!res.ok || !res.body) {
+      let d = ""; try { const j = await res.json(); d = (j.error && (j.error.message || j.error)) || j.message || ""; if (typeof d !== "string") d = JSON.stringify(d); } catch (_) {}
+      if (own && res.status === 401) throw new Error("OpenRouter rejected your saved API keys. Check them in Manage account.");
+      throw new Error(({ 401: "The API key for this model was rejected. Check it and try again.", 402: "This model is out of credits.", 429: "Too many requests right now. Wait a moment, then try again." })[res.status] || d || "Request failed with status " + res.status + ".");
+    }
+    const rd = res.body.getReader(), dec = new TextDecoder(); let buf = "";
+    for (;;) {
+      const { done, value } = await rd.read(); if (done) break;
+      buf += dec.decode(value, { stream: true });
+      const lines = buf.split("\n"); buf = lines.pop();
+      for (const ln of lines) {
+        if (!ln.startsWith("data:")) continue;
+        const s = ln.slice(5).trim(); if (!s || s === "[DONE]") continue;
+        let j; try { j = JSON.parse(s); } catch (_) { continue; }
+        const d = req.parse(j); if (d.c || d.r) { raw += d.c; rsn += d.r; if (!raf) raf = requestAnimationFrame(flush); }
+      }
+    }
+    done = true; sync(); if (!acc) throw new Error(thought ? "The model stopped while thinking and gave no answer. Try again." : "The model returned an empty reply. Try again.");
+    if (!raf && shown < acc.length) raf = requestAnimationFrame(flush);
+    for (let w = 0; shown < acc.length && w < 160 && !document.hidden && !ctl.signal.aborted; w++) await new Promise(r => setTimeout(r, 25));
+  } catch (err) {
+    if (err.name !== "AbortError") { errMsg = !navigator.onLine ? NET : err instanceof TypeError ? (own ? "Could not reach OpenRouter. Please try again." : CONFIG.proxy ? "The server blocked this request. In your Cloudflare worker, set ALLOWED_ORIGINS to exactly: " + location.origin : NET) : err.message || "Request failed."; if (err instanceof TypeError) console.warn("Network error:", err); }
+  }
+  cancelAnimationFrame(raf); sync();
+  if (acc) { tokCharge(M ? M.cost : 0); c.msgs.push({ role: "assistant", content: acc, thought, secs: secs() }); paint(out, { ans: acc, thought, secs: secs(), thinking: false }); } else out.textContent = "";
+  if (errMsg) out.insertAdjacentHTML("beforeend", `<div class="msg err">${esc(errMsg)}${acc ? "" : '<button type="button" class="retry">Try again</button>'}</div>`);
+  else if (!acc && out.isConnected) out.closest(".row").remove();
+  if (stick && out.isConnected) toBottom();
+  busy = false; ctl = null; setSend(false); save(); planUI();
+};
+</script>
+</body>
+</html>
